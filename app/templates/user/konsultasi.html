@@ -1,0 +1,45 @@
+<!-- konsultasi -->
+{% extends "base.html" %}
+{% block title %}Konsultasi Gejala{% endblock %}
+{% block content %}
+<h2>Pilih Gejala (5 – 9 gejala)</h2>
+
+<form id="formGejala" method="POST" action="{{ url_for('user.proses_konsultasi') }}">
+  <div class="gejala-grid">
+    {% for g in gejala %}
+      <label class="checkbox-item">
+        <input type="checkbox" name="gejala" value="{{ g.idGejala }}">
+        <!-- nomor urut + kode + nama -->
+        <!-- {{ loop.index }}.&nbsp;<strong>{{ g.idGejala }}</strong> – {{ g.namaGejala }} -->
+        {{ loop.index }}.&nbsp;<strong></strong> {{ g.namaGejala }}
+      </label>
+    {% endfor %}
+  </div>
+
+  <p id="counter">Dipilih: 0 gejala</p>
+  <button type="submit">Lanjut Diagnosa</button>
+</form>
+
+<script>
+const MIN = 5, MAX = 9;
+const form  = document.getElementById('formGejala');
+const counter = document.getElementById('counter');
+function updateCount(){
+  counter.textContent = `Dipilih: ${form.querySelectorAll('input[type=checkbox]:checked').length} gejala`;
+}
+form.querySelectorAll('input[type=checkbox]').forEach(cb=>cb.addEventListener('change',updateCount));
+updateCount();
+form.addEventListener('submit', e=>{
+  const total = form.querySelectorAll('input[type=checkbox]:checked').length;
+  if(total<MIN||total>MAX){
+    alert(`Silakan pilih antara ${MIN}–${MAX} gejala (saat ini ${total}).`);
+    e.preventDefault();
+  }
+});
+</script>
+
+<style>
+.gejala-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:.5rem;}
+.checkbox-item{display:block;padding:4px 8px;background:#f9f9f9;border-radius:4px;}
+</style>
+{% endblock %}

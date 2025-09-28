@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Tabel Penyakit{% endblock %}
+{% block content %}
+<h2>Tabel Penyakit/Hama ({{ penyakit|length }})</h2>
+<table border="1" cellpadding="6">
+  <thead><tr><th>Kode</th><th>Nama Penyakit/Hama</th></tr></thead>
+  <tbody>
+    {% for p in penyakit %}
+      <tr><td>{{ p.kodePenyakit }}</td><td>{{ p.namaPenyakit }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+<a href="{{ url_for('admin.basis_pengetahuan_index') }}">← Kembali</a>
+{% endblock %}

@@ -1,0 +1,39 @@
+<!-- kelola gejala -->
+{% extends "base.html" %}
+{% block title %}Manajemen Gejala{% endblock %}
+{% block content %}
+<h2>Daftar Gejala</h2>
+
+<a href="{{ url_for('admin.tambah_gejala') }}">+ Tambah Gejala</a>
+
+<table border="1" cellpadding="6">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Kode Gejala</th>
+      <th>Nama Gejala</th>
+      <th>Deskripsi</th>
+      <th>Kategori</th>
+      <th>Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for g in gejala %}
+    <tr>
+      <td>{{ g.idGejala }}</td>
+      <td>{{ g.kodeGejala }}</td>
+      <td>{{ g.namaGejala }}</td>
+      <td>{{ g.deskripsi or '-' }}</td>
+      <td>{{ g.kategori or '-' }}</td>
+      <td>
+        <a href="{{ url_for('admin.edit_gejala', idGejala=g.idGejala) }}">✏️ Edit</a>
+        <a href="{{ url_for('admin.hapus_gejala', idGejala=g.idGejala) }}"
+            onclick="return confirm('Yakin ingin menghapus gejala ini?')">🗑️ Hapus</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<a href="{{ url_for('admin.dashboard_admin') }}">← Kembali Dashboard</a>
+{% endblock %}

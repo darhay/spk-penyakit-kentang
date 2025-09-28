@@ -1,0 +1,15 @@
+<!-- admin dashboard -->
+{% extends "base.html" %}
+{% block title %}Dashboard Admin{% endblock %}
+{% block content %}
+<h2>Halo, {{ nama }}!</h2>
+<p>Anda login sebagai <strong>Administrator</strong>.</p>
+<ul>
+    <li><a href="{{ url_for('admin.list_gejala') }}">Manajemen Gejala</a></li>
+    <li><a href="{{ url_for('admin.list_penyakit') }}">Manajemen Hama & Penyakit</a></li>
+    <li><a href="{{ url_for('admin.lihatAturan') }}">Manajemen Aturan</a></li>
+    <li><a href="{{ url_for('admin.riwayat_diagnosa') }}">Riwayat Diagnosa</a></li>
+    <li><a href="{{ url_for('admin.basis_pengetahuan') }}">Basis Pengetahuan</a></li>
+</ul>
+<a href="{{ url_for('auth.logout') }}">Logout</a>
+{% endblock %}

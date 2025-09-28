@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Tambah Hama/Penyakit{% endblock %}
+{% block content %}
+<h2>{{ "Edit" if mode == "edit" else "Tambah" }} Hama/Penyakit</h2>
+
+<form method="POST">
+  <label>Kode Hama/Penyakit:</label><br>
+  <input type="text" name="kodePenyakit"
+         value="{{ data.kodePenyakit if mode == 'edit' else kode }}" required><br><br>
+
+  <label>Nama Hama/Penyakit:</label><br>
+  <input type="text" name="namaPenyakit"
+         value="{{ data.namaPenyakit if mode == 'edit' else '' }}" required><br><br>
+
+  <label>Deskripsi (opsional):</label><br>
+  <textarea name="deskripsi">{{ data.deskripsi if mode == 'edit' else '' }}</textarea><br><br>
+
+  <button type="submit">Simpan</button>
+</form>
+
+<a href="{{ url_for('admin.list_penyakit') }}">← Kembali ke daftar</a>
+{% endblock %}

@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Basis Pengetahuan{% endblock %}
+{% block content %}
+<h2>Basis Pengetahuan</h2>
+
+<nav>
+  <button onclick="showTab('gejala')">Gejala</button>
+  <button onclick="showTab('penyakit')">Penyakit/Hama</button>
+  <button onclick="showTab('aturan')">Aturan</button>
+</nav>
+
+<!-- GEJALA TAB -->
+<div id="tab-gejala" class="tab-content">
+  <h3>Daftar Gejala ({{ gejala|length }})</h3>
+  <table border="1" cellpadding="6">
+    <thead><tr><th>Kode</th><th>Nama Gejala</th></tr></thead>
+    <tbody>
+      {% for g in gejala %}
+        <tr><td>{{ g.kodeGejala }}</td><td>{{ g.namaGejala }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- PENYAKIT TAB -->
+<div id="tab-penyakit" class="tab-content" style="display:none;">
+  <h3>Daftar Hama/Penyakit({{ penyakit|length }})</h3>
+  <table border="1" cellpadding="6">
+    <thead><tr><th>Kode</th><th>Nama Penyakit/Hama</th></tr></thead>
+    <tbody>
+      {% for p in penyakit %}
+        <tr><td>{{ p.kodePenyakit }}</td><td>{{ p.namaPenyakit }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<!-- ATURAN TAB -->
+<div id="tab-aturan" class="tab-content" style="display:none;">
+  <h3>Aturan</h3>
+  <table border="1" cellpadding="6">
+      <thead>
+          <tr>
+              <th>ID Aturan</th>
+              <th>Gejala</th>
+              <th>Penyakit/Hama</th>
+          </tr>
+      </thead>
+      <tbody>
+          {% for a in aturan %}
+          <tr>
+              <td>{{ a.idAturan }}</td>
+              <td>{{ a.daftarGejala }}</td>
+              <td>{{ a.kodePenyakit }} - {{ a.namaPenyakit }}</td>
+          </tr>
+          {% endfor %}
+      </tbody>
+  </table>
+</div>
+
+<a href="{{ url_for('admin.dashboard_admin') }}">Kembali Dashboard</a>
+
+<script>
+function showTab(tab){
+  ['gejala','penyakit','aturan'].forEach(t=>{
+    document.getElementById('tab-'+t).style.display = (t===tab ? 'block':'none');
+  });
+}
+</script>
+{% endblock %}

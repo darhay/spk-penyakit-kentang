@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}{{ "Edit" if mode == "edit" else "Tambah" }} Aturan{% endblock %}
+{% block content %}
+<h2>{{ "Edit" if mode == "edit" else "Buat" }} Aturan</h2>
+
+<form method="POST">
+    {% if mode == "edit" %}
+        <label>Penyakit:</label><br>
+        <input type="text" value="{{ penyakit.kodePenyakit }} - {{ penyakit.namaPenyakit }}" readonly><br>
+        <input type="hidden" name="idPenyakit" value="{{ penyakit.idPenyakit }}">
+    {% else %}
+        <label>Pilih Hama/Penyakit:</label><br>
+        <select name="idPenyakit" required>
+            <option value="">-- Pilih Penyakit --</option>
+            {% for p in penyakit %}
+            <option value="{{ p.idPenyakit }}">{{ p.kodePenyakit }} - {{ p.namaPenyakit }}</option>
+            {% endfor %}
+        </select>
+    {% endif %}
+    <br><br>
+
+    <label>Pilih Gejala:</label><br>
+    {% for g in gejala %}
+        <input type="checkbox" name="gejala" value="{{ g.idGejala }}"
+            class="gejala-check"
+            {% if g.idGejala in gejala_terpilih %}checked{% endif %}>
+        {{ g.kodeGejala }} - {{ g.namaGejala }}<br>
+    {% endfor %}
+
+    <br>
+    <button type="submit" id="submit-btn" {% if mode != 'edit' %}disabled{% endif %}>
+        {{ "Perbarui" if mode == "edit" else "Buat Aturan" }}
+    </button>
+</form>
+
+<a href="{{ url_for('admin.lihatAturan') }}">← Kembali ke daftar</a>
+
+{% if mode != 'edit' %}
+<script>
+    const checkboxes = document.querySelectorAll('.gejala-check');
+    const submitBtn = document.getElementById('submit-btn');
+
+    function toggleButton() {
+        const anyChecked = Array.from(checkboxes).some(cb => cb.checked);
+        submitBtn.disabled = !anyChecked;
+    }
+
+    checkboxes.forEach(cb => cb.addEventListener('change', toggleButton));
+</script>
+{% endif %}
+{% endblock %}

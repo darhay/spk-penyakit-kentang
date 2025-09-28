@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}SPK Kentang{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <header>
+        <h1>Sistem Pakar Diagnosa Tanaman Kentang</h1>
+        <nav>
+            {% if session.get('role') == 'admin' %}
+                <a href="{{ url_for('admin.dashboard_admin') }}">Dashboard Admin</a>
+            {% elif session.get('role') == 'user' %}
+                <a href="{{ url_for('user.dashboard_user') }}">Dashboard Pengguna</a>
+            {% endif %}
+            {% if session.get('user_id') %}
+                <a href="{{ url_for('auth.logout') }}">Logout</a>
+            {% endif %} 
+        </nav>
+    </header>
+
+    <main>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+          {% if messages %}
+            {% for category, message in messages %}
+              <div class="flash {{ category }}">{{ message }}</div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; {{ now().year }} - Sistem Pakar Kentang</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Manajemen Penyakit{% endblock %}
+{% block content %}
+<h2>Daftar Penyakit / Hama</h2>
+
+<a href="{{ url_for('admin.tambah_penyakit') }}">+ Tambah Hama/Penyakit</a>
+
+<table border="1" cellpadding="6">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Kode Penyakit</th>
+      <th>Nama Penyakit</th>
+      <th>Deskripsi</th>
+      <th>Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for p in penyakit %}
+    <tr>
+      <td>{{ p.idPenyakit }}</td>
+      <td>{{ p.kodePenyakit }}</td>
+      <td>{{ p.namaPenyakit }}</td>
+      <td>{{ p.deskripsi or '-' }}</td>
+      <td>
+        <a href="{{ url_for('admin.edit_penyakit', idPenyakit=p.idPenyakit) }}">✏️ Edit</a>
+        <a href="{{ url_for('admin.hapus_penyakit', idPenyakit=p.idPenyakit) }}"
+            onclick="return confirm('Yakin ingin menghapus penyakit ini?')">🗑️ Hapus</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<a href="{{ url_for('admin.dashboard_admin') }}">← Kembali Dashboard</a>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Manajemen Aturan{% endblock %}
+{% block content %}
+
+<h2>Daftar Aturan</h2>
+
+<a href="{{ url_for('admin.buat_aturan') }}">+ Buat Aturan Baru</a>
+
+<table border="1" cellpadding="6">
+  <thead>
+    <tr>
+      <th>ID Aturan</th>
+      <th>Gejala</th>
+      <th>Hama/Penyakit</th>
+      <th>Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for a in aturan %}
+    <tr>
+      <td>{{ a.idAturan }}</td>
+      <td>{{ a.daftarGejala | join(', ') }}</td>
+      <td>{{ a.penyakit.kodePenyakit }} - {{ a.penyakit.namaPenyakit }}</td>
+      <td>
+        <a href="{{ url_for('admin.edit_aturan', idPenyakit=a.penyakit.idPenyakit) }}">✏️ Edit</a>
+        <a href="{{ url_for('admin.hapus_aturan', idPenyakit=a.penyakit.idPenyakit) }}" 
+            onclick="return confirm('Yakin ingin menghapus aturan ini?')">🗑️ Hapus</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<a href="{{ url_for('admin.dashboard_admin') }}">← Kembali Dashboard</a>
+{% endblock %}

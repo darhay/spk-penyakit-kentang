@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Riwayat Diagnosa{% endblock %}
+{% block content %}
+<h2>Riwayat Diagnosa Seluruh User</h2>
+<table border="1" cellpadding="6">
+  <thead>
+    <tr>
+      <th>ID</th><th>User</th><th>Hama/Penyakit</th><th>Tanggal</th><th>Aksi</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for r in data %}
+      <tr>
+        <td>{{ r.id }}</td>
+        <td>{{ r.username }}</td>
+        <td>{{ r.namaPenyakit }}</td>
+        <td>{{ r.tanggal.strftime('%d-%m-%Y %H:%M') }}</td>
+        <td>
+          <a href="{{ url_for('admin.detail_hasil', hasil_id=r.id) }}">
+            Lihat Detail
+          </a>
+        </td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<a href="{{ url_for('admin.dashboard_admin') }}">Kembali Dashboard</a>
+{% endblock %}

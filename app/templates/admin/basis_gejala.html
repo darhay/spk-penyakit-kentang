@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Tabel Gejala{% endblock %}
+{% block content %}
+<h2>Tabel Gejala ({{ gejala|length }})</h2>
+<table border="1" cellpadding="6">
+  <thead><tr><th>Kode</th><th>Nama Gejala</th></tr></thead>
+  <tbody>
+    {% for g in gejala %}
+      <tr><td>{{ g.kodeGejala }}</td><td>{{ g.namaGejala }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+<a href="{{ url_for('admin.basis_pengetahuan_index') }}">← Kembali</a>
+{% endblock %}

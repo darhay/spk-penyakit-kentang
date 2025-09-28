@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Hasil Diagnosa Terakhir{% endblock %}
+{% block content %}
+<h2>Hasil Diagnosa Terakhir</h2>
+<p><strong>Penyakit/Hama:</strong> {{ data.namaPenyakit }}</p>
+<!-- <p><strong>Tanggal:</strong> {{ data.tanggal.strftime('%d %B %Y %H:%M') }}</p> -->
+<h3>Gejala terkait penyakit ini:</h3>
+<ol>
+  {% for g in gejala %}
+    <li><strong>{{ g.idGejala }}</strong> – {{ g.namaGejala }}</li>
+  {% endfor %}
+</ol>
+<a href="{{ url_for('user.dashboard_user') }}">Kembali</a>
+{% endblock %}

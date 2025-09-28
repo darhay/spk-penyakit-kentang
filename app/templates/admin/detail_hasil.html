@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Detail Diagnosa{% endblock %}
+{% block content %}
+<h2>Detail Diagnosa</h2>
+
+<p><strong>User:</strong> {{ data.username }}</p>
+<p><strong>Penyakit/Hama:</strong> {{ data.namaPenyakit }}</p>
+<p><strong>Tanggal:</strong> {{ data.tanggal.strftime('%d %B %Y %H:%M') }}</p>
+
+<h3>Gejala terkait:</h3>
+<ol>
+  {% for g in gejala %}
+    <li><strong>{{ g.idGejala }}</strong> – {{ g.namaGejala }}</li>
+  {% endfor %}
+</ol>
+
+<a href="{{ url_for('admin.riwayat_diagnosa') }}">Kembali Riwayat</a>
+{% endblock %}

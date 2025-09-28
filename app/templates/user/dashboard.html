@@ -1,0 +1,12 @@
+<!-- user dashboard -->
+{% extends "base.html" %}
+{% block title %}Dashboard User{% endblock %}
+{% block content %}
+<h2>Halo, {{ nama }}!</h2>
+<p>Anda login sebagai <strong>Pengguna</strong>.</p>
+<ul>
+    <li><a href="{{ url_for('user.konsultasi') }}">Mulai Konsultasi</a></li>
+    <li><a href="{{ url_for('user.hasil_terakhir') }}">Lihat Hasil Diagnosa</a></li>
+</ul>
+<a href="{{ url_for('auth.logout') }}">Logout</a>
+{% endblock %}

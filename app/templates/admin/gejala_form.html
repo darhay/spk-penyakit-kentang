@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Tambah Gejala{% endblock %}
+{% block content %}
+<h2>{{ "Edit" if mode == "edit" else "Tambah" }} Gejala</h2>
+
+<form method="POST">
+  <label>Kode Gejala:</label><br>
+  <input type="text" name="kodeGejala" value="{{ data.kodeGejala if mode == 'edit' else kode }}" required><br><br>
+
+  <label>Nama Gejala:</label><br>
+  <input type="text" name="namaGejala" value="{{ data.namaGejala if mode == 'edit' else '' }}" required><br><br>
+
+  <label>Deskripsi (opsional):</label><br>
+  <textarea name="deskripsi">{{ data.deskripsi if mode == 'edit' else '' }}</textarea><br><br>
+
+  <label>Kategori (opsional):</label><br>
+  <input type="text" name="kategori" value="{{ data.kategori if mode == 'edit' else '' }}"><br><br>
+
+  <button type="submit">Simpan</button>
+</form>
+
+<a href="{{ url_for('admin.list_gejala') }}">← Kembali ke daftar</a>
+{% endblock %}
